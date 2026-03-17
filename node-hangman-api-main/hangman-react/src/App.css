@@ -1,0 +1,376 @@
+:root {
+  --bg-sky-1: #d8f3ff;
+  --bg-sky-2: #f8fbff;
+  --panel: #ffffff;
+  --ink: #19304a;
+  --ink-soft: #53657c;
+  --line: #9cb9d8;
+  --accent: #0f9d8a;
+  --accent-2: #f08b4b;
+  --success: #1f8a56;
+  --danger: #c34545;
+  --shadow: rgba(19, 53, 89, 0.18);
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2.4rem);
+  background:
+    radial-gradient(70% 50% at 100% 0%, #b9ebff 0, transparent 60%),
+    radial-gradient(60% 55% at 0% 100%, #ffe8cd 0, transparent 55%),
+    linear-gradient(165deg, var(--bg-sky-1), var(--bg-sky-2));
+}
+
+.game-panel {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  border: 1px solid #c7daee;
+  border-radius: 30px;
+  background: var(--panel);
+  box-shadow:
+    0 20px 40px var(--shadow),
+    inset 0 1px 0 #ffffff;
+  padding: clamp(1rem, 2.7vw, 2.2rem);
+}
+
+.game-header h1 {
+  margin: 0;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 0.55rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+.controls-row {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.controls-row label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+select,
+button,
+input {
+  font: inherit;
+}
+
+select,
+button,
+.guess-form input {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 0.62rem 0.86rem;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+  background: linear-gradient(180deg, #ffffff, #edf6ff);
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+button:hover:enabled {
+  transform: translateY(-1px);
+  border-color: #7eaad2;
+  box-shadow: 0 8px 16px rgba(75, 125, 175, 0.18);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+.controls-row button {
+  background: linear-gradient(145deg, #15ac97, #0f9d8a);
+  color: #f6fffb;
+  border-color: #0c8b79;
+}
+
+.controls-row button:hover:enabled {
+  border-color: #087869;
+  box-shadow: 0 10px 18px rgba(13, 149, 132, 0.28);
+}
+
+.board-wrap {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(210px, 265px) 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.hangman-figure {
+  border: 1px solid #c5dbf0;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f3f9ff 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(79, 122, 165, 0.04) 0,
+      rgba(79, 122, 165, 0.04) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  height: 280px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hangman-figure span {
+  position: absolute;
+  background: #2c4f71;
+}
+
+.base {
+  left: 30px;
+  right: 30px;
+  bottom: 22px;
+  height: 5px;
+  border-radius: 999px;
+}
+
+.pole {
+  left: 56px;
+  bottom: 26px;
+  width: 5px;
+  height: 205px;
+}
+
+.beam {
+  left: 56px;
+  top: 42px;
+  width: 102px;
+  height: 5px;
+}
+
+.rope,
+.head,
+.body,
+.arm-left,
+.arm-right,
+.leg-left,
+.leg-right {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.rope {
+  left: 154px;
+  top: 45px;
+  width: 3px;
+  height: 36px;
+}
+
+.head {
+  left: 136px;
+  top: 78px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: transparent !important;
+  border: 3px solid #2c4f71;
+}
+
+.body {
+  left: 154px;
+  top: 117px;
+  width: 3px;
+  height: 58px;
+}
+
+.arm-left {
+  left: 136px;
+  top: 132px;
+  width: 30px;
+  height: 3px;
+  transform: rotate(27deg);
+  transform-origin: right center;
+}
+
+.arm-right {
+  left: 152px;
+  top: 132px;
+  width: 30px;
+  height: 3px;
+  transform: rotate(-27deg);
+  transform-origin: left center;
+}
+
+.leg-left {
+  left: 136px;
+  top: 177px;
+  width: 30px;
+  height: 3px;
+  transform: rotate(-35deg);
+  transform-origin: right center;
+}
+
+.leg-right {
+  left: 152px;
+  top: 177px;
+  width: 30px;
+  height: 3px;
+  transform: rotate(35deg);
+  transform-origin: left center;
+}
+
+.word-box {
+  border: 1px solid #c5dbf0;
+  border-radius: 20px;
+  padding: 1rem;
+  background:
+    linear-gradient(130deg, #ffffff, #f4faff),
+    radial-gradient(circle at 10% 10%, rgba(240, 139, 75, 0.12), transparent 40%);
+}
+
+.word-label {
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4f647e;
+}
+
+.masked-word {
+  margin: 0.72rem 0;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.2rem, 2.7vw, 2.2rem);
+  letter-spacing: 0.11em;
+  color: #1f3650;
+  word-break: break-word;
+}
+
+.mistake-counter {
+  margin: 0;
+  color: #335172;
+}
+
+.status {
+  margin-top: 1rem;
+  border-radius: 14px;
+  padding: 0.84rem 0.95rem;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.status.error,
+.status.danger {
+  background: #fff1ef;
+  color: #7c2323;
+  border-color: #efb4b4;
+}
+
+.status.success {
+  background: #edfff4;
+  color: #176744;
+  border-color: #9ad7b9;
+}
+
+.status.info {
+  background: #eef7ff;
+  color: #1f4f7a;
+  border-color: #b7d2ee;
+}
+
+.guess-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.guess-form label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.guess-form input {
+  width: 66px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.guess-form button {
+  background: linear-gradient(145deg, #f6ad62, #f08b4b);
+  color: #fffdf8;
+  border-color: #de7e43;
+}
+
+.guess-form button:hover:enabled {
+  border-color: #ca6f38;
+  box-shadow: 0 10px 18px rgba(240, 139, 75, 0.26);
+}
+
+.keyboard {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.keyboard button {
+  min-height: 42px;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.keyboard button.correct {
+  background: #e8fff4;
+  border-color: #84cfa7;
+}
+
+.keyboard button.wrong {
+  background: #fff1ec;
+  border-color: #f1b4a0;
+}
+
+.wrong-letters {
+  margin: 0.95rem 0 0;
+  color: #4f647e;
+}
+
+@media (max-width: 840px) {
+  .board-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .hangman-figure {
+    height: 236px;
+  }
+
+  .keyboard {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .game-panel {
+    border-radius: 22px;
+    padding: 1rem;
+  }
+
+  .keyboard {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
